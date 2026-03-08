@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a focused enhancement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      placeholder: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      placeholder: Describe the change you want.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and firmware impact
+      placeholder: Explain whether this changes supported models, fan control behavior, or privilege requirements.
+    validations:
+      required: true

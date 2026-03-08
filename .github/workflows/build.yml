@@ -1,0 +1,36 @@
+name: build
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore .\NitroFanControl.sln
+
+      - name: Build
+        run: dotnet build .\NitroFanControl.sln -c Release --no-restore
+
+      - name: Publish
+        run: dotnet publish .\NitroFanControl.App\NitroFanControl.App.csproj -c Release -r win-x64 -o .\artifacts\publish
+
+      - name: Upload publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NitroFanControl-win-x64
+          path: .\artifacts\publish

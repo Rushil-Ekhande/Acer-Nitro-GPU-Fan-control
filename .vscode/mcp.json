@@ -1,0 +1,13 @@
+{
+    "servers": {
+        "tavily": {
+            "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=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"
+        },
+        "context7": {
+            "url": "https://mcp.context7.com/mcp",
+            "headers": {
+                "CONTEXT7_API_KEY": "ctx7sk-d05ddcc7-3bf7-43af-8cb0-94090e80c699"
+            }
+        },
+    }
+}

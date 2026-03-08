@@ -30,7 +30,7 @@ jobs:
         run: dotnet publish .\NitroFanControl.App\NitroFanControl.App.csproj -c Release -r win-x64 -o .\artifacts\publish
 
       - name: Upload publish artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: NitroFanControl-win-x64
           path: .\artifacts\publish
